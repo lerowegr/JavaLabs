@@ -1,0 +1,13 @@
+package ru.fa.finance.web.service;
+
+import java.math.BigDecimal;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+class WeakCoverageExampleTest {
+    @Test
+    void checksOnlyThatThePolicyWasConstructed() {
+        assertNotNull(new DailyExpenseLimit(new BigDecimal("3000.00")));
+    }
+}

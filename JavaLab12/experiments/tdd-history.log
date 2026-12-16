@@ -1,0 +1,3 @@
+f0cbe32 REFACTOR: extract and configure the daily expense limit
+83d5782 GREEN: enforce the expense limit before saving
+c2233b0 RED: specify rejection above the daily expense limit
