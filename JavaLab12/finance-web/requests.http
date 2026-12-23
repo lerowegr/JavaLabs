@@ -1,0 +1,33 @@
+@base = http://localhost:8080
+
+### Создать расход
+POST {{base}}/api/transactions
+Content-Type: application/json
+
+{
+  "date": "2026-09-13",
+  "type": "EXPENSE",
+  "amount": 1250.50,
+  "category": "EDUCATION",
+  "description": "Java course"
+}
+
+> {% client.global.set("transactionId", response.body.id); %}
+
+### Показать операции
+GET {{base}}/api/transactions
+
+### Найти по UUID
+GET {{base}}/api/transactions/{{transactionId}}
+
+### Итог
+GET {{base}}/api/reports/summary
+
+### Расходы по категориям
+GET {{base}}/api/reports/by-category
+
+### Удалить по UUID
+DELETE {{base}}/api/transactions/{{transactionId}}
+
+### Проверить удаление
+GET {{base}}/api/transactions/{{transactionId}}
